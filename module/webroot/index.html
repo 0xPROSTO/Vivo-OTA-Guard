@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OTA Guard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header class="top">
+    <div>
+      <h1>OTA Guard</h1>
+      <p class="sub">vivo update protection</p>
+    </div>
+    <span id="overall" class="pill">Loading…</span>
+  </header>
+
+  <div id="demo" class="banner" hidden>Demo mode: no KernelSU bridge, so the data is made up and nothing runs.</div>
+  <div id="removed" class="banner banner-bad" hidden>Protection lifted and the module removed. You can close this page.</div>
+
+  <div class="actions">
+    <button id="refresh" class="btn" type="button">Refresh</button>
+    <button id="apply" class="btn" type="button">Apply again</button>
+  </div>
+
+  <section>
+    <h2>Protection</h2>
+    <div class="card" id="protection"></div>
+  </section>
+
+  <section>
+    <h2>Updates</h2>
+    <div class="card" id="update"></div>
+  </section>
+
+  <section>
+    <details class="card log">
+      <summary>Module log</summary>
+      <pre id="log"></pre>
+    </details>
+  </section>
+
+  <section class="danger">
+    <h2>Danger zone</h2>
+    <div class="card card-pad">
+      <p>Removes the server override and the network block, then deletes the module. The updater sees new firmware right away, and once a download starts the vivo updater offers no way to cancel it.</p>
+      <button id="lift" class="btn btn-danger" type="button">Lift protection and remove module</button>
+    </div>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</main>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-head">
+      <div id="sheet-progress" class="progress"></div>
+      <button id="sheet-close" class="icon-btn" type="button" aria-label="Cancel">✕</button>
+    </div>
+    <h3 id="sheet-title" tabindex="-1"></h3>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

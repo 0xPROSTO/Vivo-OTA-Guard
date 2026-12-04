@@ -1,0 +1,6 @@
+id=zeroxware_ota_guard
+name=ZeroXWare OTA Guard
+version=v1.0
+versionCode=100
+author=ZeroX
+description=Keeps vivo's system updater from seeing and downloading new firmware. Status and lifting are in the WebUI.

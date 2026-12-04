@@ -1,0 +1,14 @@
+#!/sbin/sh
+# Standard Magisk module installer entry; KernelSU and APatch install the zip themselves.
+umask 022
+ui_print() { echo "$1"; }
+OUTFD=$2
+ZIPFILE=$3
+mount /data 2>/dev/null
+if [ ! -f /data/adb/magisk/util_functions.sh ]; then
+    ui_print "! Install this module from a root manager app"
+    exit 1
+fi
+. /data/adb/magisk/util_functions.sh
+install_module
+exit 0
