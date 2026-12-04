@@ -9,6 +9,43 @@ runtime firewall.
 > **Lift protection before you remove root for good.** The server override is meant to outlive root. Without root
 > there is no way to undo it short of a factory reset. See [Lifting protection](#lifting-protection).
 
+<table>
+  <tr>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/status-dark.png">
+        <img src="docs/screenshots/status-light.png" width="180" alt="Protection status: root, server override, network block, restore after reboot">
+      </picture>
+    </td>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/updates-dark.png">
+        <img src="docs/screenshots/updates-light.png" width="180" alt="Updates: downloaded files and a running update_engine job, with delete and stop buttons">
+      </picture>
+    </td>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/lift-plan-dark.png">
+        <img src="docs/screenshots/lift-plan-light.png" width="180" alt="Lifting, step 1 of 7: the exact plan and three check boxes">
+      </picture>
+    </td>
+    <td align="center">
+      <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/lift-hold-dark.png">
+        <img src="docs/screenshots/lift-hold-light.png" width="180" alt="Lifting, step 2 of 7: hold the button for 5 seconds">
+      </picture>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Protection status</sub></td>
+    <td align="center"><sub>An update caught in time</sub></td>
+    <td align="center"><sub>Lifting, step 1 of 7</sub></td>
+    <td align="center"><sub>Lifting, step 2 of 7</sub></td>
+  </tr>
+</table>
+
+<sub>Screenshots from the [WebUI demo](#webui-demo), so the data is made up.</sub>
+
 ## Why turning off auto download is not enough
 
 - **Silent downloads.** Besides the user's *Auto download* switch, the update server can mark a package for silent
