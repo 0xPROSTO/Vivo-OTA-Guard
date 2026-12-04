@@ -153,3 +153,11 @@ Add `#ota` to the address and reload for a downloaded update and a running downl
 ## Disclaimer
 
 Not affiliated with vivo. Blocking system updates also blocks security patches. Use at your own risk.
+
+## License
+
+Copyright (C) 2026 ZeroX
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License version 3 as published by the Free Software Foundation. It is distributed WITHOUT ANY WARRANTY. See
+[LICENSE](LICENSE) for the full text.
