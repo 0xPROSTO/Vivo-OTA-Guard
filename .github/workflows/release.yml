@@ -31,18 +31,32 @@ jobs:
       - name: Build
         run: python3 build.py
 
+      # Release text turns every newline into a line break, so wrapped lines are joined back into one per paragraph
+      # or list item.
       - name: Release notes
         run: |
-          awk -v v="$GITHUB_REF_NAME" '/^## / { on = ($2 == v); next } on' CHANGELOG.md > notes.md
-          if [ ! -s notes.md ]; then
+          awk -v v="$GITHUB_REF_NAME" '
+            /^## / { if (on) exit; on = ($2 == v); next }
+            !on { next }
+            /^[ \t]*$/ { if (buf != "") print buf; buf = ""; print ""; next }
+            /^(- |\* |[0-9]+\. )/ { if (buf != "") print buf; buf = $0; next }
+            { sub(/^[ \t]+/, ""); buf = (buf == "" ? $0 : buf " " $0) }
+            END { if (buf != "") print buf }
+          ' CHANGELOG.md > notes.md
+          if ! grep -q '[^[:space:]]' notes.md; then
             echo "::error::CHANGELOG.md has no section for $GITHUB_REF_NAME"
             exit 1
           fi
+          cat notes.md
 
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" build/*.zip \
-            --title "ZeroXWare OTA Guard $GITHUB_REF_NAME" \
-            --notes-file notes.md
+          title="ZeroXWare OTA Guard $GITHUB_REF_NAME"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release edit "$GITHUB_REF_NAME" --title "$title" --notes-file notes.md
+            gh release upload "$GITHUB_REF_NAME" build/*.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" build/*.zip --title "$title" --notes-file notes.md
+          fi
