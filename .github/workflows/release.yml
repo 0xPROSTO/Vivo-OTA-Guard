@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag matches module.prop
+        run: |
+          version=$(sed -n 's/^version=//p' module/module.prop)
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::module.prop says $version, tag is $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - name: Check scripts
+        run: |
+          for f in module/*.sh module/bin/guard.sh module/META-INF/com/google/android/update-binary; do
+            sh -n "$f"
+          done
+          node --check module/webroot/app.js
+
+      - name: Build
+        run: python3 build.py
+
+      - name: Release notes
+        run: |
+          awk -v v="$GITHUB_REF_NAME" '/^## / { on = ($2 == v); next } on' CHANGELOG.md > notes.md
+          if [ ! -s notes.md ]; then
+            echo "::error::CHANGELOG.md has no section for $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" build/*.zip \
+            --title "ZeroXWare OTA Guard $GITHUB_REF_NAME" \
+            --notes-file notes.md

@@ -8,3 +8,5 @@
   of `guard.sh` with dummy property names and a harmless package.
 - Commit messages: one Conventional Commits header line, no body, no trailers.
 - Shell scripts must stay POSIX `sh` (Android `mksh`/toybox); check with `sh -n`. The zip is built by `build.py`.
+- Releases: bump `version`/`versionCode` in `module/module.prop`, add a `## vX.Y` section to `CHANGELOG.md`, push
+  tag `vX.Y`; `.github/workflows/release.yml` checks, builds and publishes.

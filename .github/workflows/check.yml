@@ -1,0 +1,24 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Shell syntax
+        run: |
+          for f in module/*.sh module/bin/guard.sh module/META-INF/com/google/android/update-binary; do
+            sh -n "$f"
+          done
+
+      - name: WebUI syntax
+        run: node --check module/webroot/app.js
+
+      - name: Build
+        run: python3 build.py

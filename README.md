@@ -65,7 +65,8 @@ an update is already written to the other slot, reset it (`--reset_status`) so t
 
 ## Install
 
-Build the zip (see below) and install it from your root manager. Protection is on as soon as the install finishes;
+Download `ZeroXWare-OTA-Guard-<version>.zip` from [Releases](https://github.com/0xPROSTO/Vivo-OTA-Guard/releases)
+(or build it, see below) and install it from your root manager. Protection is on as soon as the install finishes;
 no reboot needed.
 
 ## WebUI
@@ -139,6 +140,9 @@ python build.py
 ```
 
 The zip lands in `build/`, with LF line endings and unix permissions.
+
+Releases are built by GitHub Actions: bump `version` and `versionCode` in `module/module.prop`, add a matching
+`## vX.Y` section to [CHANGELOG.md](CHANGELOG.md), then push a `vX.Y` tag.
 
 ## WebUI demo
 
